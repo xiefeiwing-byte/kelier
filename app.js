@@ -90,7 +90,10 @@ const sendCodeBtn = document.getElementById("sendCodeBtn");
 const verifyBtn = document.getElementById("verifyBtn");
 const smsHint = document.getElementById("smsHint");
 const authMessage = document.getElementById("authMessage");
-const progressSummary = document.getElementById("progressSummary");
+const maskedPhone = document.getElementById("maskedPhone");
+const homeProgressBar = document.getElementById("homeProgressBar");
+const homeProgressText = document.getElementById("homeProgressText");
+const homeProgressPercent = document.getElementById("homeProgressPercent");
 const achievementBox = document.getElementById("achievementBox");
 const levelTree = document.getElementById("levelTree");
 const restartBtn = document.getElementById("restartBtn");
@@ -293,33 +296,48 @@ function showStage(stageIndex) {
 function renderHome() {
   const totalCompleted = state.stageProgress.reduce((sum, value) => sum + value, 0);
   const totalVideos = STAGES.length * VIDEOS_PER_STAGE;
-  const completedStages = state.stageProgress.filter((value) => value === VIDEOS_PER_STAGE).length;
+  const percent = Math.round((totalCompleted / totalVideos) * 100);
 
-  progressSummary.textContent = `已完成 ${totalCompleted}/${totalVideos} 个视频，通关 ${completedStages}/${STAGES.length} 关。`;
+  maskedPhone.textContent = maskPhone(state.phone);
+  homeProgressBar.style.width = `${percent}%`;
+  homeProgressText.textContent = `已完成 ${totalCompleted}/${totalVideos} 个视频`;
+  homeProgressPercent.textContent = `${percent}%`;
 
   achievementBox.innerHTML = STAGES.map((stage, index) => {
-    const unlocked = state.achievements[index];
-    return `<span class="badge ${unlocked ? "unlocked" : "locked"}">${unlocked ? "已获得" : "未解锁"} · ${stage.achievement}</span>`;
+    const done = state.achievements[index];
+    return `<span class="badge ${done ? "unlocked" : "locked"}">${done ? "🏅 已获得" : "🔒 未解锁"} ${stage.achievement}</span>`;
   }).join("");
 
   levelTree.innerHTML = STAGES.map((stage, index) => {
     const completed = state.stageProgress[index] === VIDEOS_PER_STAGE;
     const unlocked = isStageUnlocked(index);
     const statusClass = completed ? "completed" : unlocked ? "active" : "locked";
-    const sideClass = index % 2 === 0 ? "left" : "right";
-    const stateText = completed ? "已通关" : unlocked ? "进行中" : "未解锁";
-    const buttonText = completed ? "复习本关" : "进入闯关";
     const disabledAttr = unlocked ? "" : "disabled";
+    const stageLabel = `第${index + 1}关`;
+    const miniPercent = Math.round((state.stageProgress[index] / VIDEOS_PER_STAGE) * 100);
+    const icon = completed ? "🏆" : unlocked ? "👂" : "🔒";
+    const titleBody = stage.title.includes("：") ? stage.title.split("：")[1] : stage.title;
 
     return `
-      <article class="level-node ${statusClass} ${sideClass}">
-        <div class="level-header">
-          <h3 class="level-title">${stage.title}</h3>
-          <span class="level-state">${stateText}</span>
+      <article class="level-node ${statusClass}">
+        <div class="level-icon" aria-hidden="true">${icon}</div>
+        <div class="level-main">
+          <span class="level-chip ${statusClass}">${statusTextByClass(statusClass)}</span>
+          <h3 class="level-title">${stageLabel}：${titleBody}</h3>
+          <p class="level-desc">${stage.description}</p>
+          <div class="level-progress-row">
+            <div class="level-progress-track">
+              <div class="level-progress-fill" style="width:${miniPercent}%"></div>
+            </div>
+            <span class="level-progress-text">${state.stageProgress[index]}/${VIDEOS_PER_STAGE}</span>
+          </div>
         </div>
-        <p class="level-desc">${stage.description}</p>
-        <p class="level-progress">视频完成度：${state.stageProgress[index]}/${VIDEOS_PER_STAGE}</p>
-        <button class="btn btn-primary enter-stage-btn" data-stage-index="${index}" ${disabledAttr}>${buttonText}</button>
+        <button
+          class="btn enter-stage-btn ${unlocked ? "is-open" : "is-locked"}"
+          data-stage-index="${index}"
+          ${disabledAttr}
+          aria-label="${stageLabel} ${unlocked ? "进入关卡" : "关卡未解锁"}"
+        >›</button>
       </article>
     `;
   }).join("");
@@ -331,6 +349,23 @@ function renderHome() {
       showStage(stageIndex);
     });
   });
+}
+
+function statusTextByClass(statusClass) {
+  if (statusClass === "completed") {
+    return "已完成";
+  }
+  if (statusClass === "active") {
+    return "进行中";
+  }
+  return "未解锁";
+}
+
+function maskPhone(phone) {
+  if (!phone || phone.length !== 11) {
+    return "未验证用户";
+  }
+  return `${phone.slice(0, 3)}****${phone.slice(7)}`;
 }
 
 function renderStage() {

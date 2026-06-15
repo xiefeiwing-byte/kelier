@@ -33,14 +33,36 @@
       <p id="authMessage" class="message"></p>
     </section>
 
-    <section id="homeSection" class="panel hidden">
-      <div class="home-top">
-        <h2>我的闯关进度</h2>
-        <button id="restartBtn" class="btn btn-text">重新开始</button>
+    <section id="homeSection" class="home-screen hidden">
+      <div class="journey-header">
+        <div class="parent-card">
+          <div class="parent-avatar" aria-hidden="true">👨‍👩‍👧</div>
+          <div class="parent-info">
+            <p id="maskedPhone" class="parent-phone"></p>
+            <p class="parent-encourage">康复学习家长，加油！</p>
+          </div>
+          <div class="voice-dot" aria-hidden="true">⋮⋮</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-head">
+            <span>总体学习进度</span>
+            <button id="restartBtn" class="btn btn-text">重新开始</button>
+          </div>
+          <div class="summary-track">
+            <div id="homeProgressBar" class="summary-fill"></div>
+          </div>
+          <div class="summary-foot">
+            <p id="homeProgressText">已完成 0/40 个视频</p>
+            <p id="homeProgressPercent">0%</p>
+          </div>
+        </div>
       </div>
-      <p id="progressSummary" class="panel-desc"></p>
-      <div id="achievementBox" class="achievements"></div>
-      <div id="levelTree" class="level-tree"></div>
+      <div class="path-wrapper">
+        <h2 class="path-title"><span aria-hidden="true">🗺️</span> 康复学习路径</h2>
+        <p class="path-subtitle">按顺序完成每关视频，解锁下一关</p>
+        <div id="achievementBox" class="achievements"></div>
+        <div id="levelTree" class="level-tree"></div>
+      </div>
     </section>
 
     <section id="stageSection" class="panel hidden">
