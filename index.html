@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f7a7a" />
+    <title>科利尔儿童康复学习闯关</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-card">
+        <div class="brand-row">
+          <span class="brand-badge">Cochlear Care</span>
+          <span class="brand-pill">家长康复课堂</span>
+        </div>
+        <h1>关注少年儿童康复进展</h1>
+        <p>
+          跟随科利尔人工耳蜗康复流程课程，按阶段学习听能、语言和家庭训练重点。
+          完成每一关，即可点亮一枚成长成就。
+        </p>
+      </section>
+
+      <section id="authPanel" class="auth-panel">
+        <div class="panel-title">
+          <h2>开始闯关验证</h2>
+          <p>请家长填写活动登记手机号并完成短信验证码验证。</p>
+        </div>
+        <label class="field-label" for="phoneInput">手机号码</label>
+        <input
+          id="phoneInput"
+          class="text-input"
+          inputmode="numeric"
+          maxlength="11"
+          placeholder="请输入 11 位手机号"
+          autocomplete="tel"
+        />
+        <div class="code-row">
+          <div class="code-field">
+            <label class="field-label" for="codeInput">短信验证码</label>
+            <input
+              id="codeInput"
+              class="text-input"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="请输入验证码"
+              autocomplete="one-time-code"
+            />
+          </div>
+          <button id="sendCodeBtn" class="ghost-button" type="button">发送验证码</button>
+        </div>
+        <button id="verifyBtn" class="primary-button" type="button">验证并开始</button>
+        <p class="form-tip">
+          演示规则：活动范围内手机号为偶数结尾，短信验证码为 <strong>246810</strong>。
+        </p>
+      </section>
+
+      <section id="progressPanel" class="progress-panel is-hidden">
+        <div>
+          <p class="eyebrow">当前学习进度</p>
+          <h2 id="progressTitle">第 1 关进行中</h2>
+        </div>
+        <div class="progress-ring">
+          <span id="progressPercent">0%</span>
+        </div>
+      </section>
+
+      <section id="treePanel" class="tree-panel is-locked">
+        <div class="section-heading">
+          <p class="eyebrow">闯关路线</p>
+          <h2>4 阶段康复学习树</h2>
+        </div>
+        <div id="challengeTree" class="challenge-tree" aria-live="polite"></div>
+      </section>
+
+      <section id="levelPanel" class="level-panel is-hidden">
+        <button id="backToTreeBtn" class="back-button" type="button">返回闯关树</button>
+        <div class="level-header">
+          <div>
+            <p id="levelEyebrow" class="eyebrow">第 1 关</p>
+            <h2 id="levelTitle">开机适应与声音觉察</h2>
+          </div>
+          <span id="levelStatus" class="status-badge">0/10</span>
+        </div>
+        <p id="levelDescription" class="level-description"></p>
+        <div id="videoGrid" class="video-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="achievementPanel" class="achievement-panel is-hidden">
+        <div class="achievement-card">
+          <span class="achievement-icon">★</span>
+          <p class="eyebrow">新成就达成</p>
+          <h2 id="achievementTitle">完成第一关</h2>
+          <p id="achievementText">继续保持每日家庭康复训练。</p>
+          <button id="achievementCloseBtn" class="primary-button" type="button">收下成就</button>
+        </div>
+      </section>
+
+      <div id="videoModal" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+          <button id="closeModalBtn" class="modal-close" type="button" aria-label="关闭视频">×</button>
+          <div class="video-stage">
+            <div class="play-orbit"></div>
+            <span class="play-triangle"></span>
+          </div>
+          <p id="modalLevel" class="eyebrow">第 1 关 · 视频 1</p>
+          <h2 id="modalTitle">课程标题</h2>
+          <p id="modalDesc">课程说明</p>
+          <div class="watch-progress">
+            <span id="watchProgressBar"></span>
+          </div>
+          <button id="finishVideoBtn" class="primary-button" type="button" disabled>观看中...</button>
+        </div>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
